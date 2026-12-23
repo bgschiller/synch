@@ -75,7 +75,7 @@ export class Device {
       } }, createWebSocket: this.transport.createWebSocket,
       getApiBaseUrl: () => baseUrl, getSyncToken: () => remote.token(this.localId), invalidateSyncToken() {},
       getConfigDir: () => ".obsidian",
-      getSyncFileRules: () => ({ ...DEFAULT_SYNC_FILE_RULES, includeOtherFiles: true }),
+      getSyncFileRules: () => DEFAULT_SYNC_FILE_RULES,
       getVaultConfigSyncRules: () => DEFAULT_VAULT_CONFIG_SYNC_RULES,
       shouldDeferSyncWork: () => this.deferred, hasActiveRemoteVaultSession: () => true, isOffline: () => false,
       diagnostics: {

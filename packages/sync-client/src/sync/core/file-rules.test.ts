@@ -13,6 +13,11 @@ describe("shouldSyncPath", () => {
     expect(shouldSyncPath("Notes/daily.md", DEFAULT_SYNC_FILE_RULES)).toBe(true);
   });
 
+  it("syncs other (non-hidden) files by default", () => {
+    expect(shouldSyncPath("Data/archive.zip", DEFAULT_SYNC_FILE_RULES)).toBe(true);
+    expect(shouldSyncPath("Data/no-extension", DEFAULT_SYNC_FILE_RULES)).toBe(true);
+  });
+
   it("excludes hidden paths and folders", () => {
     expect(shouldSyncPath(".obsidian/workspace.json", DEFAULT_SYNC_FILE_RULES)).toBe(false);
     expect(shouldSyncPath("Notes/.trash/daily.md", DEFAULT_SYNC_FILE_RULES)).toBe(false);

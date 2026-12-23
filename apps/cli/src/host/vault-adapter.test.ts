@@ -48,6 +48,7 @@ describe("NodeSyncVaultAdapter.listFiles", () => {
     expect(files.map((file) => file.path).sort()).toEqual([
       "image.png",
       "notes/a.md",
+      "script.exe",
     ]);
     const note = files.find((file) => file.path === "notes/a.md");
     expect(note?.size).toBeGreaterThan(0);

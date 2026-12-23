@@ -34,7 +34,7 @@ export const DEFAULT_SYNC_FILE_RULES: SyncFileRules = {
   includeAudio: true,
   includeVideos: true,
   includePdf: true,
-  includeOtherFiles: false,
+  includeOtherFiles: true,
   excludedFolders: [],
   includedHiddenFolders: [],
 };
