@@ -93,11 +93,24 @@ jobs:
           git add apps/obsidian-plugin/package.json apps/obsidian-plugin/manifest.json apps/obsidian-plugin/versions.json apps/obsidian-plugin/release-notes/next.md manifest.json versions.json
           git commit -m "chore: release obsidian plugin ${{ steps.version.outputs.version }}"
 
-      - name: Create tag
+      - name: Push release metadata
+        run: git push origin HEAD:"${GITHUB_REF_NAME}"
+
+      - name: Create and push tag
+        # Retry tag push: pushing the branch and tag in quick succession can hit a
+        # transient "missing necessary objects" rejection when the branch commit
+        # has not yet replicated server-side.
         run: |
           git tag "${{ steps.version.outputs.tag }}"
-          git push origin HEAD:"${GITHUB_REF_NAME}"
-          git push origin "${{ steps.version.outputs.tag }}"
+          for attempt in 1 2 3 4 5; do
+            if git push origin "${{ steps.version.outputs.tag }}"; then
+              exit 0
+            fi
+            echo "Tag push attempt $attempt failed; retrying..."
+            sleep 5
+          done
+          echo "Tag push failed after 5 attempts" >&2
+          exit 1
 
       - name: Create GitHub release
         uses: softprops/action-gh-release@v3
